@@ -4,7 +4,7 @@
   css.textContent = `#toTop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border:1px solid rgba(255,196,107,.55);border-radius:6px;background:rgba(11,14,22,.88);color:#ffc46b;font:700 18px/1 RajdhaniIC,Rajdhani,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .15s,color .15s}
 #toTop.on{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc46b;color:#1a1005}#toTop:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}
 @media(max-width:640px){#toTop{width:48px;padding:0;justify-content:center}#toTop span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(prefers-reduced-motion:reduce){#toTop{transition:none}}@media print{#toTop{display:none}}`;
+@media(prefers-reduced-motion:reduce){#toTop{transition:none}}@media print{#toTop{display:none}}body>footer,footer{padding-bottom:88px!important}`;
   document.head.append(css);
   const b = document.createElement('button');
   b.id = 'toTop'; b.type = 'button';
