@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Saira:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=10">
 <link rel="stylesheet" href="assets/clans.css?v=1">
+<link rel="stylesheet" href="assets/cards.css?v=1">
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
@@ -121,8 +122,15 @@
 </section>
 
 <section class="cards" id="packs">
-  <div class="w g"><div><h2>Cards</h2><p class="lead">72 to collect. Open a pack, flip them, and play them in the fight. You earn packs by playing.</p></div>
-  <div class="pks"><img src="assets/img/packs/pack_foundry_5.webp" alt="Ironwake card pack" loading="lazy" width="560" height="746"><img src="assets/img/packs/pack_aurelian_5.webp" alt="Aurelian card pack" loading="lazy" width="560" height="746"><img src="assets/img/packs/pack_choir_5.webp" alt="Choir card pack" loading="lazy" width="560" height="746"><img src="assets/img/packs/pack_any_5.webp" alt="Card pack for any side" loading="lazy" width="560" height="746"></div></div>
+  <div class="w">
+    <div class="g"><div><h2>Cards</h2><p class="lead">About 100 to collect. Bring three into the fight: two you play, one that is always on. You earn packs by playing.</p></div>
+      <div class="pst"><div class="pks"><button type="button" data-s="foundry" aria-label="Open an Ironwake pack"><img src="assets/img/packs/pack_foundry_5.webp" alt="" loading="lazy" width="560" height="746"></button><button type="button" data-s="aurelian" aria-label="Open an Aurelian pack"><img src="assets/img/packs/pack_aurelian_5.webp" alt="" loading="lazy" width="560" height="746"></button><button type="button" data-s="choir" aria-label="Open a Choir pack"><img src="assets/img/packs/pack_choir_5.webp" alt="" loading="lazy" width="560" height="746"></button><button type="button" data-s="any" aria-label="Open a pack for any side"><img src="assets/img/packs/pack_any_5.webp" alt="" loading="lazy" width="560" height="746"></button></div><div class="deal"></div><p class="pnote">Open one. Just for fun, nothing to buy.</p></div></div>
+    <div class="shelf">
+      <div class="stabs" role="tablist" aria-label="Kinds of cards"><button role="tab" type="button" data-k="play" aria-selected="true" aria-controls="row-play">Plays</button><button role="tab" type="button" data-k="perk" aria-selected="false" tabindex="-1" aria-controls="row-perk">Perks</button><button role="tab" type="button" data-k="gun" aria-selected="false" tabindex="-1" aria-controls="row-gun">Gun paint</button></div>
+      <p class="swhat" id="swhat"></p>
+      <div class="row6" id="row-play" role="tabpanel"></div><div class="row6" id="row-perk" role="tabpanel" hidden></div><div class="row6 few" id="row-gun" role="tabpanel" hidden></div>
+    </div>
+  </div>
 </section>
 
 <section id="clans">
@@ -182,5 +190,6 @@
 <noscript><p style="padding:40px;text-align:center">Turn on JavaScript to see the Armory, skins and maps.</p></noscript>
 <script src="config.js?v=4"></script>
 <script type="module" src="assets/site.js?v=12"></script>
+<script type="module" src="assets/cards.js?v=1"></script>
 <script src="assets/top.js?v=2" defer></script></body>
 </html>

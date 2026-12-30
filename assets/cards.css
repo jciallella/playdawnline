@@ -1,0 +1,47 @@
+/* fight cards: the real card faces, turned over and tilted in the browser */
+.cards .g{align-items:center}
+.fc{--w:100%;position:relative;display:block;width:var(--w);aspect-ratio:510/768;perspective:900px;container-type:inline-size;-webkit-tap-highlight-color:transparent;text-align:center}
+.fc i{position:absolute;inset:0;display:block;font-style:normal;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.9,.3,1);transform:rotateY(180deg)}
+.fc.up i{transform:rotateX(calc(var(--ry,0)*1deg)) rotateY(calc(var(--rx,0)*1deg))}
+.fc.live i{transition-duration:.12s}
+.fc .a,.fc .z{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.fc .z{transform:rotateY(180deg)}
+.fc img{width:100%;height:100%;display:block}
+.fc .a::after{content:"";position:absolute;inset:0;border-radius:3.7cqw;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:color-dodge;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,236,200,.34) 46%,rgba(255,255,255,.42) 50%,rgba(200,220,255,.3) 54%,transparent 70%);background-size:260% 260%;background-position:calc(50% + var(--rx,0)*3%) calc(50% + var(--ry,0)*3%)}
+.fc.foil .a::after{background:linear-gradient(115deg,transparent 22%,rgba(255,120,190,.36) 36%,rgba(255,220,110,.42) 45%,rgba(120,255,190,.4) 54%,rgba(110,170,255,.42) 63%,transparent 78%);background-size:260% 260%;background-position:calc(50% + var(--rx,0)*3%) calc(50% + var(--ry,0)*3%)}
+.fc.live .a::after{opacity:.6}
+.fc b.n,.fc .k,.fc .t{position:absolute;left:8%;right:8%;display:block}
+.fc b.n{bottom:27.2%;font:700 11.6cqw/.86 RajdhaniIC,Rajdhani,sans-serif;color:#f6e9cf;text-shadow:0 .6cqw 2cqw #000}
+.fc.r1 b.n{color:#cfe3ff}.fc.r2 b.n{color:#ffd37c}
+.fc.lg b.n{font-size:9.7cqw}
+.fc .k{bottom:22.6%;font:700 5.4cqw/1 RajdhaniIC,Rajdhani,sans-serif;letter-spacing:.06em;color:#ffb648}.fc.perk .k{color:#62e2a4}
+.fc .t{top:79%;font:500 6.1cqw/1.24 Saira,system-ui,sans-serif;color:#f1e7d3;text-wrap:balance}.fc .t em{font-style:normal;font-weight:500;color:#ffc25e}
+.fc.gun b.n{bottom:11.4%;font-size:11.4cqw;color:#fff}.fc.gun .k{bottom:7%;color:#a9cdff}.fc.gun.r2 .k{color:#cda5ff}
+.fc:focus-visible{outline-offset:6px;border-radius:10px}
+
+/* packs you can open */
+.pst{position:relative}.pks{align-items:center}
+.pks button{width:30%;margin-inline:-2.4%;transition:translate .35s,rotate .35s,opacity .3s,scale .35s}.pks button img{width:100%;margin:0;transition:none;rotate:none!important;translate:none!important}
+.pks button:nth-child(1){rotate:-7deg;translate:0 14px}.pks button:nth-child(2){rotate:-2deg}.pks button:nth-child(3){rotate:3deg}.pks button:nth-child(4){rotate:8deg;translate:0 16px}
+.pks button:hover,.pks button:focus-visible{translate:0 -16px;rotate:0deg;z-index:2}
+.pst.open .pks button{opacity:0;scale:.9;pointer-events:none}.pst.open .pks .hit{opacity:1;scale:1;translate:0;rotate:0deg;animation:shk .5s .1s both,gone .3s .62s both}
+@keyframes shk{0%,100%{transform:none}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg) scale(1.05)}}
+@keyframes gone{to{opacity:0;transform:scale(1.25);filter:brightness(3)}}
+.deal{position:absolute;inset:0 0 68px;display:none;align-items:center;justify-content:center;gap:3%}.pst.out .deal{display:flex}.pst.out .pks{visibility:hidden}
+.deal .fc{--w:26%;animation:come .5s cubic-bezier(.2,.9,.3,1.1) both}.deal .fc:nth-child(2){animation-delay:.08s}.deal .fc:nth-child(3){animation-delay:.16s}
+@keyframes come{from{opacity:0;transform:translateY(40px) scale(.7)}}
+.deal .fc:not(.up):hover{filter:brightness(1.2)}
+.pnote{display:flex;align-items:center;justify-content:center;gap:20px;min-height:52px;margin-top:16px;color:var(--dim)}
+
+/* the shelf */
+.shelf{margin-top:clamp(44px,5vw,76px)}
+.stabs{display:flex;gap:clamp(20px,3vw,44px);border-bottom:1px solid var(--line)}
+.stabs button{font:700 clamp(21px,1.9vw,28px)/1 RajdhaniIC,Rajdhani,sans-serif;color:var(--dim);padding:14px 0 15px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.stabs button:hover{color:var(--ink)}.stabs [aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.swhat{margin-top:18px;color:#d8cfc5}
+.row6{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.4vw,26px);margin-top:26px}.row6[hidden]{display:none!important}
+.row6.few{grid-template-columns:repeat(6,1fr)}
+@media (max-width:1080px){.row6,.row6.few{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(var(--pad)*-1);padding:12px var(--pad) 34px;scrollbar-width:none}.row6 .fc{--w:min(66vw,280px);flex:none;scroll-snap-align:center}.pst{margin-top:10px;padding-top:34px}.deal{top:34px}.pks button{width:32%}.pnote{flex-wrap:wrap;text-align:center}}
+@media (max-width:620px){.pst.out .deal .fc{--w:28%}.deal .fc .t{display:none}.deal .fc b.n{bottom:14%;font-size:13cqw}.deal .fc .k{bottom:8.6%;font-size:7.4cqw}.deal .fc.gun b.n{bottom:11.4%}.deal .fc.gun .k{bottom:5.6%}}
+@media (prefers-reduced-motion:reduce){.fc i,.pks button{transition:none}.pst *,.deal .fc{animation:none!important}}
