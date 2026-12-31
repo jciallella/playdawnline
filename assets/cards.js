@@ -4,7 +4,7 @@ const C = [ // id, name, kind, side, rarity, text
   ['coffeebreak', 'Coffee Break', 'play', 'foundry', 1, 'You and teammates close by <em>reload faster</em>.'],
   ['highnoon', 'High Noon', 'play', 'aurelian', 1, 'A second sun over that spot. It <em>blinds</em> enemies who see it.'],
   ['thorntrap', 'Thorn Trap', 'play', 'choir', 1, 'A seed that <em>bursts</em> when an enemy comes near.'],
-  ['supplydrop', 'Supply Drop', 'play', 'any', 2, '<em>Ammo</em> and a little health for teammates close by.'],
+  ['deadair', 'Dead Air', 'play', 'any', 2, 'The enemy’s uplink message <em>stands still</em> for a while.'],
   ['rushorder', 'Rush Order', 'play', 'any', 2, 'Your team’s uplink message goes out <em>sooner</em>.'],
   ['lastbullets', 'Last Three', 'perk', 'any', 0, 'The last 3 bullets in a magazine <em>hit harder</em>.'],
   ['tollbooth', 'Toll Booth', 'perk', 'any', 0, 'Your team’s message goes out, <em>you get paid</em>.'],
