@@ -122,21 +122,25 @@ const IC = (k) => `assets/img/faction_${k}.svg`, B3 = Object.entries(S).map(([k,
 
 /* ---------- skins ---------- */
 {
-  // [picture, name, side, width / height of the picture, size, is a power suit]. Finished 3D models only (Jack 12-25).
+  // [picture, name, side, width / height of the picture, size, the side of a mech]. Finished 3D models only (Jack 12-25).
   // Every figure is photographed twice, sun on the left (_l) and on the right (_r), with its own shadow and reflection. The mouse slides between the two.
-  const K = [['au_glasswright', 'Glasswright', 'au', 0.5046, 0.86], ['au_premium_woman', 'Dawnspire', 'au', 0.4778, 0.88], ['au_checkmate', 'Checkmate', 'au', 0.5184, 0.9], ['au_indigo_enamel', 'Indigo Enamel', 'au', 0.49, 0.86], ['au_dune_pilgrim', 'Dune Pilgrim', 'au', 0.4923, 0.88],
-    ['iw_premium_woman', 'Ember Widow', 'iw', 0.5727, 0.87], ['iw_premium_man', 'Slagwarden', 'iw', 0.5842, 0.92], ['iw_emberglass', 'Emberglass', 'iw', 0.5375, 0.9],
-    ['ch_reliquary', 'Reliquary', 'ch', 0.5077, 0.88], ['ch_premium_man', 'Thornhart', 'ch', 0.5253, 0.92], ['ch_haymaker', 'Haymaker', 'ch', 0.5145, 0.9], ['nt_prospector', 'Prospector', 'nt', 0.6332, 1.0, 1]];
-  const C = { au: ['Aurelian', 'var(--au)', 'aurelian'], iw: ['Ironwake', 'var(--iw)', 'ironwake'], ch: ['Choir', 'var(--ch)', 'choir'], nt: ['No side', '#d9cfc2', 'field'] };
+  const K = [['au_glasswright', 'Glasswright', 'au', 0.5046, 0.86], ['au_checkmate', 'Checkmate', 'au', 0.5184, 0.9], ['au_indigo_enamel', 'Indigo Enamel', 'au', 0.49, 0.86], ['au_dune_pilgrim', 'Dune Pilgrim', 'au', 0.4923, 0.88], ['au_chana', 'Chana', 'au', 0.5138, 0.86], ['au_couture', 'Ivory Couture', 'au', 0.5115, 0.86], ['au_whitegold', 'White and Gold', 'au', 0.5383, 0.9],
+    ['iw_premium_woman', 'Ember Widow', 'iw', 0.5727, 0.87], ['iw_emberglass', 'Emberglass', 'iw', 0.5375, 0.9], ['iw_railcrew', 'Rail Crew', 'iw', 0.5168, 0.86], ['iw_bee', 'Ironwake Bee', 'iw', 0.5176, 0.86], ['iw_lamplight', 'Lamplight', 'iw', 0.5184, 0.86], ['iw_bladesmith', 'Bladesmith', 'iw', 0.5375, 0.9],
+    ['ch_reliquary', 'Reliquary', 'ch', 0.5077, 0.88], ['ch_haymaker', 'Haymaker', 'ch', 0.5145, 0.9], 
+    ['au_mech_scepter', 'Scepter', 'me', 0.8622, 0.79, 'Aurelian'], ['iw_mech_steamhammer', 'Steamhammer', 'me', 0.7534, 0.79, 'Ironwake'], ['ch_mech_thornback', 'Thornback', 'me', 0.9066, 0.8, 'Choir'], ['au_mech_mantle', 'Mantle', 'me', 1.0528, 0.72, 'Aurelian'],
+    ['iw_mech_ironbraid', 'Dynamo', 'me', 0.9472, 0.74, 'Ironwake'], ['ch_mech_chrysalis', 'Chrysalis', 'me', 0.791, 0.72, 'Choir'], ['au_mech_fanaticus_sunburst', 'Pearl Sunburst', 'me', 0.7243, 0.79, 'Aurelian'], ['iw_mech_boiler', 'Boiler', 'me', 0.804, 0.66, 'Ironwake'],
+    ['ch_mech_mantis', 'Mantis', 'me', 0.7841, 0.7, 'Choir'], ['au_mech_coronet', 'Coronet', 'me', 0.8821, 0.74, 'Aurelian'], ['iw_mech_emberglass', 'Emberglass', 'me', 0.7006, 0.79, 'Ironwake'], ['ch_mech_reliquary', 'Reliquary', 'me', 0.5888, 0.71, 'Choir'],
+    ['au_mech_glasswright', 'Glasswright', 'me', 0.5957, 0.71, 'Aurelian'], ['au_mech_surveyor_regent', 'Surveyor Regent', 'me', 0.6141, 0.66, 'Aurelian']];
+  const C = { au: ['Aurelian', 'var(--au)', 'aurelian'], iw: ['Ironwake', 'var(--iw)', 'ironwake'], ch: ['Choir', 'var(--ch)', 'choir'], me: ['Mechs', '#f0b45c', 'field'] };
   const P = 'assets/img/shots/', line = $('#line'), sets = $('#sets'), row = $('#row'), dlg = $('#look'), small = Math.min(innerWidth, innerHeight) * devicePixelRatio < 1000 ? 'm' : ''; let cur = [], at = 0;
   sets.innerHTML = Object.keys(C).map((k) => `<img data-k="${k}" alt="">`).join('');
   const fig = (s, alt) => ['l', 'r'].map((t, i) => `<img src="${P}sk_${s[0]}_${t}${small}.webp" alt="${i ? '' : alt}" loading="lazy" draggable="false">`).join('');
   const fit = () => line.classList.toggle('fit', row.scrollWidth <= row.clientWidth + 2);
   const mark = sideBtns($('#spick'), Object.entries(C).map(([k, v]) => [k, v[0], v[1]]), (k) => show(k));
-  const show = (k) => { mark(k); $('#skins').style.setProperty('--side', C[k][1]); dlg.style.setProperty('--side', C[k][1]); cur = K.filter((s) => s[2] === k);
+  const show = (k) => { mark(k); $('#skins h2').textContent = k === 'me' ? 'Pick a mech' : 'Pick a skin'; $('#skins').style.setProperty('--side', C[k][1]); dlg.style.setProperty('--side', C[k][1]); cur = K.filter((s) => s[2] === k);
     for (const i of sets.children) { if (i.dataset.k === k && !i.src) i.src = `${P}set_${C[k][2]}.webp`; i.classList.toggle('on', i.dataset.k === k); }
-    row.innerHTML = cur.map((s, i) => `<button class="fg" style="--i:${i};--h:${s[4]};--ar:${s[3]};--w:calc(var(--lh)*var(--fh,.88)*${(s[3] * s[4]).toFixed(3)})"><i>${fig(s, s[1])}</i><span>${s[1]}<small>${s[5] ? 'Power suit' : 'Skin'}</small></span></button>`).join(''); row.scrollLeft = 0; requestAnimationFrame(fit); };
-  const open = (i) => { at = (i + cur.length) % cur.length; const s = cur[at]; $('#fs').innerHTML = `<img class="bg" src="${P}set_${C[s[2]][2]}.webp" alt=""><i style="--ar:${s[3]}">${fig(s, s[1])}</i>`; $('#lkN').textContent = s[1]; $('#lkP').textContent = s[5] ? 'Power suit' : C[s[2]][0] + ' skin'; if (!dlg.open) dlg.showModal(); };
+    row.innerHTML = cur.map((s, i) => `<button class="fg" style="--i:${i};--h:${s[4]};--ar:${s[3]};--w:calc(var(--lh)*var(--fh,.88)*${(s[3] * s[4]).toFixed(3)})"><i>${fig(s, s[1])}</i><span>${s[1]}<small>${s[5] ? s[5] + ' mech' : 'Skin'}</small></span></button>`).join(''); row.scrollLeft = 0; requestAnimationFrame(fit); };
+  const open = (i) => { at = (i + cur.length) % cur.length; const s = cur[at]; $('#fs').innerHTML = `<img class="bg" src="${P}set_${C[s[2]][2]}.webp" alt=""><i style="--ar:${s[3]}">${fig(s, s[1])}</i>`; $('#lkN').textContent = s[1]; $('#lkP').textContent = s[5] ? s[5] + ' mech' : C[s[2]][0] + ' skin'; if (!dlg.open) dlg.showModal(); };
   row.onclick = (e) => { const b = e.target.closest('.fg'); if (b) open([...row.children].indexOf(b)); };
   dlg.onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.d) open(at + +b.dataset.d); else if (b || e.target.closest('#fs')) dlg.close(); };
   dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') open(at + 1); if (e.key === 'ArrowLeft') open(at - 1); });
